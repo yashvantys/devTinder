@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
-
+require('dotenv').config();
 
 const connectDB = async () => {
-    await mongoose.connect('mongodb+srv://yash_yadav:Sunita123@cluster0.fuq3i.gcp.mongodb.net/devTinder');
+    await mongoose.connect(process.env.DB_URL);
 }
 module.exports = connectDB;
