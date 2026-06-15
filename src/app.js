@@ -1,12 +1,30 @@
 const express = require('express');
 const connectDB = require('./config/database');
+const User = require('../src/models/users');
 const app = express();
 app.use(express.json());
 
 
+app.post("/signup", async (req, res) => {
+    // Handle signup logic here
+    const userObj = {
+        firstName: req.body.firstName,
+        lastName: req.body.lastName,
+        email: req.body.email,
+        password: req.body.password,
+        gender: req.body.gender,
+        age: req.body.age
+    }
+    try {
+        const user = new User(userObj);
+        await user.save();
+        res.send("User created successfully");
+    } catch (error) {
+        console.error(error);
+        res.status(400).send("Error creating user" + error.message);
+    }
 
-
-
+});
 
 connectDB().then(() => {
     console.log('Connected to MongoDB');
