@@ -27,8 +27,11 @@ app.post("/signup", async (req, res) => {
 app.get('/user', async (req, res) => {
     try {
         const userEmail = req.body.email;
-        const users = await User.findOne({ email: userEmail });
-        res.send(users).status(200);
+        const user = await User.findOne({ email: userEmail });
+        if(!user) {
+            return res.status(404).send("User not found");
+        }
+        res.send(user).status(200);
     } catch (error) {
         console.error(error);
         res.status(400).send("Error fetching users" + error.message);
