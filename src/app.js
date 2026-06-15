@@ -23,8 +23,17 @@ app.post("/signup", async (req, res) => {
         console.error(error);
         res.status(400).send("Error creating user" + error.message);
     }
-
 });
+app.get('/user', async (req, res) => {
+    try {
+        const userEmail = req.body.email;
+        const users = await User.findOne({ email: userEmail });
+        res.send(users).status(200);
+    } catch (error) {
+        console.error(error);
+        res.status(400).send("Error fetching users" + error.message);
+    }
+})
 
 connectDB().then(() => {
     console.log('Connected to MongoDB');
