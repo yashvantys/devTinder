@@ -28,13 +28,42 @@ app.get('/user', async (req, res) => {
     try {
         const userEmail = req.body.email;
         const user = await User.findOne({ email: userEmail });
-        if(!user) {
+        if (!user) {
             return res.status(404).send("User not found");
         }
         res.send(user).status(200);
     } catch (error) {
         console.error(error);
         res.status(400).send("Error fetching users" + error.message);
+    }
+})
+
+app.delete('/user', async (req, res) => {
+    try {
+        const userEmail = req.body.email;
+        const user = await User.findOneAndDelete({ email: userEmail });
+        if (!user) {
+            return res.status(404).send("User not found");
+        }
+        res.send("User deleted successfully").status(200);
+    } catch (error) {
+        console.error(error);
+        res.status(400).send("Error deleting user" + error.message);
+    }
+})
+
+app.put('/user', async (req, res) => {
+    try {
+        const userEmail = req.body.email;
+        const { firstName, lastName } = req.body;
+        const user = await User.findOneAndUpdate({ email: userEmail }, { firstName, lastName });
+        if (!user) {
+            return res.status(404).send("User not found");
+        }
+        res.send("User updated successfully").status(200);
+    } catch (error) {
+        console.error(error);
+        res.status(400).send("Error updating user" + error.message);
     }
 })
 
