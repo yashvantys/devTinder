@@ -1,9 +1,12 @@
 const mongoose = require('mongoose')
+const validator = require('validator')
 
 const userSchema = new mongoose.Schema({
-    firstName: {    
+    firstName: {
         type: String,
-        required: true
+        required: true,
+        min: 3,
+        max: 50
     },
     lastName: {
         type: String,
@@ -12,7 +15,12 @@ const userSchema = new mongoose.Schema({
     email: {
         type: String,
         required: true,
-        unique: true
+        unique: true,
+        validate(value) {
+            if (!validator.isEmail(value)) {
+                throw new Error('Invalid email')
+            }
+        }
     },
     password: {
         type: String,
@@ -20,17 +28,16 @@ const userSchema = new mongoose.Schema({
     },
     age: {
         type: Number,
-        required: true
+        required: true,        
     },
-    gender: {   
+    gender: {
         type: String,
-        required: true
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
+        required: true,
+        enum: ['male', 'female', 'other']
     }
-})
+},
+    { timestamps: true }
+)
 
 const User = mongoose.model('User', userSchema);
 
